@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Glassmorphism Screens */
+        .box {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 35px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(224, 78, 129, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 10;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .hidden {
+            display: none !important;
+            opacity: 0;
+        }
+
+        h2 {
+            color: #ff477e;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #d90429;
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        .sub-tag {
+            color: #ff7096;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: #fff0f3;
+            padding: 6px 18px;
+            border-radius: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 15px 0;
+            border: 2px solid #ffccd5;
+            border-radius: 50px;
+            outline: none;
+            font-size: 1rem;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff477e;
+            box-shadow: 0 0 10px rgba(255, 71, 126, 0.2);
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff477e, #ff7096);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 71, 126, 0.6);
+        }
+
+        .error-msg {
+            color: #d90429;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* Emotional Message Styling */
+        .emotional-text {
+            color: #3d3d3d;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            text-align: left;
+            margin-top: 15px;
+            border-left: 3px solid #ff477e;
+            padding-left: 15px;
+        }
+
+        /* Floating Elements */
+        .element {
+            position: absolute;
+            bottom: -10%;
+            font-size: 2rem;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: PASSWORD (NICKNAME) LOCK -->
+    <div class="box" id="screen1">
+        <h2>🔒 Security Verification</h2>
+        <p style="color: #666; font-size: 0.95rem;">Enter your official secret nickname to unlock your surprise:</p>
+        <input type="text" id="passwordInput" placeholder="Hint: 4 letters, starts with N...">
+        <button onclick="checkPassword()">Unlock</button>
+        <p class="error-msg" id="error1"></p>
+    </div>
+
+    <!-- SCREEN 2: BEST FRIEND QUESTION -->
+    <div class="box hidden" id="screen2">
+        <h2>🤔 One Final Question...</h2>
+        <p style="color: #666; font-size: 0.95rem; margin-bottom: 10px;">Who is your absolute best friend in the entire universe?</p>
+        <input type="text" id="friendInput" placeholder="Enter his name here...">
+        <button onclick="checkFriend()">Verify Identity</button>
+        <p class="error-msg" id="error2"></p>
+    </div>
+
+    <!-- SCREEN 3: THE PREMIUM WISH -->
+    <div class="box hidden" id="screen3">
+        <h1>Happy Birthday, Prapti! ✨</h1>
+        <span class="sub-tag">Our Permanent Noob 🎮</span>
+        
+        <div class="emotional-text">
+            "They say best friends are hard to find, but I definitely hit the jackpot with you. Through all the stupid jokes, the endless rants, and the chaotic moments, you've been the one constant I can always count on.<br><br>
+            You might be a certified 'Noob' in games and life, but as a best friend, you are an absolute pro. Thank you for simply being you, and for making my world a whole lot brighter.<br><br>
+            I hope this year brings you infinite happiness, fewer clumsy moments, and everything you've ever dreamed of. Happy Birthday, Bestie! Today and always, I've got your back. Now, where is my treat? 🎂💖🥂"
+        </div>
+    </div>
+
+    <!-- Background Music Holder -->
+    <div id="musicArea"></div>
+
+    <script>
+        // Security logic (Case-insensitive handling)
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value.trim().toLowerCase();
+            if (pass === 'noob') {
+                document.getElementById('screen1').classList.add('hidden');
+                document.getElementById('screen2').classList.remove('hidden');
+            } else {
+                document.getElementById('error1').innerText = "Wrong password! Ask Deepansh for hints. 😜";
+            }
+        }
+
+        function checkFriend() {
+            const friend = document.getElementById('friendInput').value.trim().toLowerCase();
+            if (friend === 'deepansh') {
+                document.getElementById('screen2').classList.add('hidden');
+                document.getElementById('screen3').classList.remove('hidden');
+                
+                // Start Celebrations (Music + Continuous Floating Elements)
+                startCelebration();
+            } else {
+                document.getElementById('error2').innerText = "Galt jawab! Socho tumhara sabse sacha dost kaun hai? 😤";
+            }
+        }
+
+        // Celebration & Effects
+        const elements = ['🎈', '💖', '✨', '🎈', '❤️', '🧁', '🌸'];
+        
+        function createFloatingElement() {
+            const el = document.createElement('div');
+            el.classList.add('element');
+            el.innerText = elements[Math.floor(Math.random() * elements.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 3 + 4) + 's'; 
+            el.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+            document.body.appendChild(el);
+            setTimeout(() => { el.remove(); }, 7000);
+        }
+
+        function startCelebration() {
+            // Trigger floating elements
+            setInterval(createFloatingElement, 250);
+            
+            // Add Background Music (Automatic trigger upon unlock)
+            // Replace the YouTube ID if you want another song
+            document.getElementById('musicArea').innerHTML = `
+                <iframe src="https://www.youtube.com/embed/Z9V6fK7nImo?autoplay=1&mute=0" style="display:none"></iframe>
+            `;
+        }
+    </script>
+</body>
+</html>
